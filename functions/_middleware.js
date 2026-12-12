@@ -11,6 +11,7 @@ export async function onRequest(context) {
   let html = await res.text();
   html = html
     .replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`)
-    .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/i, `$1${title}$2`);
+    .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/i, `$1${title}$2`)
+    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/i, `$1Trân trọng kính mời ${safe} tới chung vui cùng Minh Hậu &amp; Trịnh Thương · 11.01.2027.$2`);
   return new Response(html, { status: res.status, headers: res.headers });
 }
