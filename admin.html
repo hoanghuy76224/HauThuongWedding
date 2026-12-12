@@ -170,7 +170,7 @@ let CK=null;
 const ckRef=F.doc(db,'guests_hauthuong',(await sha('ht-check-key|'+GKEY)).slice(0,40),'entries','main');
 const ckDef=()=>CK_DEF.flatMap((g,i)=>g[1].map((t,j)=>({id:'d'+i+'_'+j,g:g[0],t,done:false})));
 function ckRender(){
- const done=CK.filter(x=>x.done).length,days=Math.ceil((new Date('2027-01-11T08:30:00+07:00')-new Date())/864e5);
+ const done=CK.filter(x=>x.done).length,days=Math.ceil((new Date('2027-01-11T09:30:00+07:00')-new Date())/864e5);
  $('#ckStat').textContent=`Đã xong ${done}/${CK.length} việc${days>0?`, còn ${days} ngày tới cưới`:''}`;
  $('#ckBar').style.width=(CK.length?done*100/CK.length:0)+'%';
  const typed={};document.querySelectorAll('#ckList input[data-g]').forEach(i=>typed[i.dataset.g]=i.value);
